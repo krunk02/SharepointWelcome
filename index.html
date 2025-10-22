@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome Greeting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Scriptsplay=swap
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+        }
+        #welcome {
+            font-size: 80px;
+            font-weight: 700;
+            color: #333333;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="welcome">Welcome!!</div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name') || 'Friend';
+            const hours = new Date().getHours();
+            let greeting = "Good evening";
+            if (hours < 12) greeting = "Good morning";
+            else if (hours < 18) greeting = "Good afternoon";
+            document.getElementById("welcome").innerHTML = `${greeting}, ${name}!!`;
+        });
+    </script>
+</body>
+</html>
